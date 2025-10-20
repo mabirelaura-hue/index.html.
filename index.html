@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu d'Introspection - Créé par Mabire Laura</title>
+<style>
+   body {
+       font-family: "Cormorant Garamond", serif;
+       background: linear-gradient(135deg, #fdeff9, #e0c3fc);
+       color: #3e2f47;
+       text-align: center;
+       margin: 0;
+       padding: 0;
+   }
+   h1 {
+       margin-top: 30px;
+       font-size: 2.4em;
+       color: #5c4978;
+   }
+   p {
+       font-size: 1.2em;
+       width: 90%;
+       margin: 0 auto 20px;
+   }
+   .card-container, #startButtonContainer {
+       display: flex;
+       justify-content: center;
+       gap: 20px;
+       flex-wrap: wrap;
+       margin-top: 30px;
+   }
+   button {
+       background: #fff;
+       border: none;
+       border-radius: 15px;
+       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+       padding: 20px 40px;
+       font-size: 1.2em;
+       color: #5c4978;
+       cursor: pointer;
+       transition: 0.3s;
+   }
+   button:hover {
+       background: #f3e8ff;
+       transform: scale(1.05);
+   }
+   #result {
+       margin-top: 40px;
+       font-size: 1.3em;
+       background: rgba(255,255,255,0.7);
+       border-radius: 15px;
+       padding: 20px;
+       width: 80%;
+       margin-left: auto;
+       margin-right: auto;
+       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+   }
+   .light-effect {
+       animation: glow 3s infinite alternate;
+   }
+   @keyframes glow {
+       from { text-shadow: 0 0 10px #dcb0ff; }
+       to { text-shadow: 0 0 20px #ffcaf2; }
+   }
+   #gameContent {
+       display: none;
+   }
+</style>
+</head>
+<body>
+   <h1 class="light-effect">🌸 Jeu d’Introspection et de Guérison 🌸</h1>
+
+   <div id="breathingExercise">
+       <p>
+           Ce jeu a été conçu par <b>Mabire Laura</b> pour t’accompagner dans un voyage intérieur, guidé par la lumière de ton cœur.<br><br>
+           🌬️ <b>Exercice de respiration :</b><br>
+           Ferme les yeux. Inspire profondément par le nez…<br>
+           Sens ton souffle te traverser comme une vague de lumière.<br>
+           Expire lentement par la bouche… et laisse partir les tensions.<br>
+           Répète trois fois, jusqu’à sentir ton cœur s’apaiser.<br>
+       </p>
+       <div id="startButtonContainer">
+           <button onclick="startGame()">Commencer le voyage intérieur</button>
+       </div>
+   </div>
+
+   <div id="gameContent">
+       <p>
+           Ce jeu est une invitation à un voyage intérieur, une reconnexion à ta lumière et à ta vérité.<br>
+           🌿 <b>But :</b> Explorer ton monde intérieur, comprendre tes réactions et transformer tes blessures en sagesse.<br>
+           💫 <b>Conseil :</b> Après chaque tirage, prends un moment pour écrire tes ressentis. Laisse la réponse venir du cœur.
+       </p>
+
+       <div class="card-container">
+           <button onclick="tirerCarte('emotion')">💖 Émotion</button>
+           <button onclick="tirerCarte('action')">🌿 Action</button>
+           <button onclick="tirerCarte('divine')">✨ Voix Divine</button>
+       </div>
+
+       <div id="result"></div>
+   </div>
+
+   <script>
+       const emotions = [
+           "Je ressens une peur que je n’ose pas regarder.",
+           "Une tristesse enfouie demande à être reconnue.",
+           "Je sens une colère ancienne qui cherche la paix.",
+           "Je ressens de la culpabilité, mais elle n’a plus lieu d’être.",
+           "Je me sens perdue, mais c’est le début du retour à moi."
+       ];
+
+       const actions = [
+           "Ferme les yeux et respire profondément trois fois.",
+           "Écris une lettre à ton ‘moi intérieur’ sans te censurer.",
+           "Pose ta main sur ton cœur et demande-lui ce dont il a besoin.",
+           "Regarde-toi dans un miroir et dis : ‘Je me pardonne.’",
+           "Note une croyance qui te limite et réécris-la en une vérité libératrice."
+       ];
+
+       const divines = [
+           "Tu es guidée, même dans le silence.",
+           "Rien n’est contre toi, tout conspire à ton éveil.",
+           "L’amour est déjà là, au cœur de ton être.",
+           "Ta lumière n’a jamais cessé de briller, même dans l’ombre.",
+           "Ce que tu cherches à guérir t’a toujours aimé en secret."
+       ];
+
+       const introspection = [
+           "Quelle peur m’empêche d’être pleinement moi ?",
+           "Quelle blessure de mon passé influence encore mes choix ?",
+           "Qu’est-ce que je n’ose pas recevoir par peur de ne pas le mériter ?",
+           "Quel schéma répétitif suis-je prête à transformer ?",
+           "Qu’est-ce que je choisis aujourd’hui de laisser aller avec douceur ?"
+       ];
+
+       const conseils = [
+           "Prends un moment pour écrire tes ressentis et observer ce qui apparaît.",
+           "Respire profondément et laisse le message s’installer en toi.",
+           "Note ce que tu souhaites libérer ou transformer.",
+           "Répète ce rituel à ton rythme pour intégrer la lumière.",
+           "Accueille ce que tu ressens sans jugement et remercie-toi pour ce moment."
+       ];
+
+       function startGame() {
+           document.getElementById("breathingExercise").style.display = "none";
+           document.getElementById("gameContent").style.display = "block";
+       }
+
+       function tirerCarte(type) {
+           let message = "";
+           if (type === "emotion") {
+               message = `<b>Émotion :</b> ${random(emotions)}<br><br><i>Question :</i> ${random(introspection)}<br><br><b>Conseil :</b> ${random(conseils)}`;
+           } else if (type === "action") {
+               message = `<b>Action :</b> ${random(actions)}<br><br><i>Question :</i> ${random(introspection)}<br><br><b>Conseil :</b> ${random(conseils)}`;
+           } else if (type === "divine") {
+               message = `<b>Voix Divine :</b> ${random(divines)}<br><br><i>Question :</i> ${random(introspection)}<br><br><b>Conseil :</b> ${random(conseils)}`;
+           }
+           document.getElementById("result").innerHTML = message;
+       }
+
+       function random(arr) {
+           return arr[Math.floor(Math.random() * arr.length)];
+       }
+   </script>
+</body>
+</html>
